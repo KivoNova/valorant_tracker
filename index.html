@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Match Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="logo-container">
+                <h1>VALORANT <span>TRACKER</span></h1>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Form Section -->
+            <section class="panel form-section">
+                <h2>LOG MATCH</h2>
+                <form id="matchForm">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="kills">Kills</label>
+                            <input type="number" id="kills" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="deaths">Deaths</label>
+                            <input type="number" id="deaths" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="assists">Assists</label>
+                            <input type="number" id="assists" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="headshot">Headshot %</label>
+                            <input type="number" id="headshot" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="acs">ACS</label>
+                            <input type="number" id="acs" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="result">Outcome</label>
+                            <select id="result" required>
+                                <option value="win">Win</option>
+                                <option value="loss">Loss</option>
+                                <option value="draw">Draw</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="val-btn">SAVE MATCH</button>
+                </form>
+            </section>
+
+            <!-- Stats & Insights Section -->
+            <section class="panel stats-section">
+                <h2>PERFORMANCE INSIGHTS</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Last 10 Avg K/D</h3>
+                        <p id="avgKd">0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Win Rate</h3>
+                        <p id="winRate">0%</p>
+                    </div>
+                </div>
+                <!-- Analyzer Message -->
+                <div class="insight-box" id="insightBox">
+                    <span class="insight-icon">🧠</span>
+                    <p id="insightMessage">Log more matches to unlock insights.</p>
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="panel chart-section">
+                <h2>K/D PROGRESSION</h2>
+                <div class="chart-container">
+                    <canvas id="kdChart"></canvas>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="panel history-section">
+                <div class="history-header">
+                    <h2>MATCH HISTORY</h2>
+                    <div class="filter-group">
+                        <select id="historyFilter">
+                            <option value="all">ALL MATCHES</option>
+                            <option value="win">WINS</option>
+                            <option value="loss">LOSSES</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="matchTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Result</th>
+                                <th>K / D / A</th>
+                                <th>K/D Ratio</th>
+                                <th>HS%</th>
+                                <th>ACS</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
